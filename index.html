@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bihar Weather Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- LEFT WEATHER PANEL -->
+        <div class="weather-panel">
+            <div class="search-section">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="cityInput" placeholder="Search places...">
+                </div>
+            </div>
+
+            <div class="today-weather">
+                <div class="weather-main">
+                    <div class="weather-icon" id="weatherIcon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="temp-main" id="temperature">24°</div>
+                    <div class="weather-desc" id="weatherDesc">Clear sky</div>
+                </div>
+                <div class="feels-like" id="feelsLike">Feels like 24.2°C</div>
+                <div class="date-time" id="dateTime">Thursday, January 8 | 12:09 PM</div>
+            </div>
+
+            <!-- TODAY'S HIGHLIGHT -->
+            <div class="today-highlight">
+                <div class="highlight-header">
+                    <span>Today's Highlight</span>
+                </div>
+                
+                <div class="highlight-grid">
+                    <div class="highlight-card humidity">
+                        <i class="fa-solid fa-water"></i>
+                        <span class="metric-name">Humidity</span>
+                        <div class="value" id="leftHumidity">34%</div>
+                    </div>
+                    <div class="highlight-card wind">
+                        <i class="fa-solid fa-wind"></i>
+                        <span class="metric-name">Windspeed</span>
+                        <div class="value" id="leftWind">3.6m/s</div>
+                    </div>
+                    <!-- SUNRISE TOP + SUNSET BOTTOM SINGLE BOX -->
+                    <div class="highlight-card sunrise-sunset">
+                        <div class="sun-position vertical">
+                            <div class="sun-item sunrise">
+                                <i class="fa-regular fa-sun"></i>
+                                <i class="fas fa-sun-rise"></i>
+                                <span class="metric-name">Sunrise</span>
+                                <div class="value" id="leftSunriseTime">06:36 AM</div>
+                            </div>
+                            <div class="sun-item sunset">
+                                <i class="fas fa-sun-set"></i>
+                                <span class="metric-name">Sunset</span>
+                                <div class="value" id="leftSunsetTime">05:10 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="highlight-card rainfall">
+                        <i class="fa-solid fa-cloud-showers-heavy"></i>
+                        <span class="metric-name">Rainfall</span>
+                        <div class="value" id="leftRainfall">0mm</div>
+                    </div>
+                    <div class="highlight-card temperature">
+                        <i class="fa-solid fa-temperature-half"></i>
+                        <span class="metric-name">Temperature</span>
+                        <div class="value" id="leftTemperature">24°C</div>
+                    </div>
+                    <div class="highlight-card pressure">
+                        <i class="fa-solid fa-gauge"></i>
+                        <span class="metric-name">Pressure</span>
+                        <div class="value" id="leftPressure">1024hPa</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT CHATBOT PANEL -->
+        <div class="chat-panel">
+            <div class="chat-header">
+                <h2><i class="fas fa-robot"></i> Bihar Mausam Sewa Kendra Chatbot</h2>
+                <p>Select district for detailed forecast</p>
+                <div class="night-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="nightToggle">
+                        <span class="slider">
+                            <i class="fas fa-sun"></i>
+                            <i class="fas fa-moon"></i>
+                        </span>
+                    </label>
+                    <span id="modeStatus">Light Mode</span>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatBox">
+                <div class="message bot">
+                    👋 Hello! Select any Bihar district to get detailed weather forecast
+                </div>
+            </div>
+
+            <div class="district-selector">
+                <select id="districtSelect">
+                    <option value="select-district">📍 Select Bihar District</option>
+                    <option value="patna">Patna</option><option value="gaya">Gaya</option><option value="bhagalpur">Bhagalpur</option>
+                    <option value="muzaffarpur">Muzaffarpur</option><option value="darbhanga">Darbhanga</option><option value="purnia">Purnia</option>
+                    <option value="arrah">Arrah</option><option value="begusarai">Begusarai</option><option value="katihar">Katihar</option>
+                    <option value="munger">Munger</option><option value="chapra">Chapra</option><option value="bettiah">Bettiah</option>
+                    <option value="siwan">Siwan</option><option value="motihari">Motihari</option><option value="samastipur">Samastipur</option>
+                    <option value="sasaram">Sasaram</option><option value="hajipur">Hajipur</option><option value="jehanabad">Jehanabad</option>
+                    <option value="nawada">Nawada</option><option value="buxar">Buxar</option>
+                </select>
+            </div>
+
+            <!-- WEATHER RESULT -->
+            <div class="weather-result" id="weatherResult" style="display: none;">
+                <div class="today-highlight">
+                    <div class="highlight-header">
+                        <span>Today's Highlight</span>
+                    </div>
+                    
+                    <div class="highlight-grid">
+                        <div class="highlight-card humidity">
+                            <i class="fa-solid fa-water"></i>
+                            <span class="metric-name">Humidity</span>
+                            <div class="value" id="resultHumidity">--</div>
+                        </div>
+                        <div class="highlight-card wind">
+                            <i class="fa-solid fa-wind"></i>
+                            <span class="metric-name">Windspeed</span>
+                            <div class="value" id="resultWind">--</div>
+                        </div>
+                        <!-- SUNRISE TOP + SUNSET BOTTOM SINGLE BOX -->
+                        <div class="highlight-card sunrise-sunset">
+                            <div class="sun-position vertical">
+                                <div class="sun-item sunrise">
+                                    <i class="fa-regular fa-sun"></i>
+                                    <i class="fas fa-sun-rise"></i>
+                                    <span class="metric-name">Sunrise</span>
+                                    <div class="value" id="resultSunriseTime">--</div>
+                                </div>
+                                <div class="sun-item sunset">
+                                    <i class="fas fa-sun-set"></i>
+                                    <span class="metric-name">Sunset</span>
+                                    <div class="value" id="resultSunsetTime">--</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="highlight-card rainfall">
+                            <i class="fa-solid fa-cloud-showers-heavy"></i>
+                            <span class="metric-name">Rainfall</span>
+                            <div class="value" id="resultRainfall">--</div>
+                        </div>
+                        <div class="highlight-card temperature">
+                            <i class="fa-solid fa-temperature-half"></i>
+                            <span class="metric-name">Temperature</span>
+                            <div class="value" id="resultTemperature">--</div>
+                        </div>
+                        <div class="highlight-card pressure">
+                            <i class="fa-solid fa-gauge"></i>
+                            <span class="metric-name">Pressure</span>
+                            <div class="value" id="resultPressure">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-weather">
+                    <div class="weather-condition" id="resultCondition">Clear sky</div>
+                    <div class="temp-range" id="resultTempRange">24°C</div>
+                </div>
+
+                <div class="date-display" id="resultDateTime">Thursday, January 8 | 12:09 PM</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
